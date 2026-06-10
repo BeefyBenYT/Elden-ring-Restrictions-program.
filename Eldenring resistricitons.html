@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elden Ring Restriction Generator</title>
+<style>
+body{
+background:#111;
+color:#d8c6a0;
+font-family:serif;
+max-width:900px;
+margin:auto;
+padding:30px;
+}
+button{margin:5px;padding:8px 14px;}
+h1,h2{text-align:center;color:#e3c46d;}
+ul{list-style:none;padding:0;}
+li{
+background:#1d1d1d;
+margin:8px 0;
+padding:10px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+</style>
+</head>
+<body>
+
+<h1>ELDEN RING</h1>
+<button onclick="addRestriction()">Defeated A Boss</button>
+
+<h2 id="newRestriction">Rise, Tarnished...</h2>
+
+<h2>Active Restrictions</h2>
+<ul id="activeRestrictions"></ul>
+
+<h2>Inactive Restrictions</h2>
+<ul id="inactiveRestrictions"></ul>
+
+<script>
+let restrictions=[
+"No Spirit Ashes","No Shield Blocking",
+"No Ashes of War","Light Roll Only","No Jump Attacks",
+"No Flask During Next Boss","Must Two-Hand Weapon",
+"Cannot Change Talismans","Random Weapon Until Next Boss",
+"No Running During Boss Fight","No Summons","No Great Runes",
+"No Weapon Upgrades","Cannot Level Vigor",
+"No HUD Until Next Boss",
+"No Rolling During Next Boss",
+"No Jumping Until Next Boss",
+"No Healing Items Until Next Boss",
+"No FP Flask Until Next Boss",
+"No Incantations",
+"No Sorceries",
+"No Ashes of War Until Next Boss",
+"Only Heavy Attacks Until Next Boss",
+"No Lock-On",
+"First Weapon Equipped Only",
+"No Crafting",
+"No Status Effects",
+"No Armor",
+"Must Wear Helm Only",
+"No Guard Counters",
+"No Crouching",
+"One Flask Per Boss Fight"
+
+];
+
+function addRestriction(){
+if(restrictions.length===0){
+document.getElementById("newRestriction").innerHTML="All burdens bestowed.";
+return;
+}
+const i=Math.floor(Math.random()*restrictions.length);
+const chosen=restrictions.splice(i,1)[0];
+document.getElementById("newRestriction").innerHTML="NEW BURDEN: "+chosen;
+createActive(chosen);
+}
+
+function createActive(text){
+const li=document.createElement("li");
+li.innerHTML=`<span>${text}</span><button>Deactivate</button>`;
+li.querySelector("button").onclick=function(){
+li.remove();
+createInactive(text);
+};
+document.getElementById("activeRestrictions").appendChild(li);
+}
+
+function createInactive(text){
+const li=document.createElement("li");
+li.innerHTML=`<span>${text}</span><button>Reapply</button>`;
+li.querySelector("button").onclick=function(){
+li.remove();
+createActive(text);
+};
+document.getElementById("inactiveRestrictions").appendChild(li);
+}
+</script>
+
+</body>
+</html>
+<script>
+const oneBossRestrictions=[
+"No Flask During Next Boss",
+"Random Weapon Until Next Boss","No HUD Until Next Boss",
+"No Rolling During Next Boss","No Jumping Until Next Boss",
+"No Healing Items Until Next Boss","No FP Flask Until Next Boss",
+"No Ashes of War Until Next Boss","Only Heavy Attacks Until Next Boss",
+"Random Talisman Setup Until Next Boss"
+];
+
+const oldCreateInactive=createInactive;
+createInactive=function(text){
+const li=document.createElement("li");
+li.innerHTML=`<span>${text}</span><button>Reapply</button>`;
+li.querySelector("button").onclick=function(){
+li.remove();
+createActive(text);
+};
+document.getElementById("inactiveRestrictions").appendChild(li);
+
+if(oneBossRestrictions.includes(text)){
+restrictions.push(text);
+}
+}
+</script>
